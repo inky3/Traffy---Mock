@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="th" data-theme="cupcake">
+<head>
+
+<style>
+.card, .container, .panel, .box, .case-card {
+  box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+  border-radius: 16px;
+}
+</style>
+
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Case Detail · Traffy Fondue</title>
+
+  <!-- Tailwind + DaisyUI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --ink:#20242A;
+      --muted:#6B7280;
+      --accent:#6D5BD0;
+      --shell:#F7F5F3;
+      --success:#10b981;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --done:#10b981;
+      --info:#38bdf8;
+    }
+    body{ color:var(--ink); background:#faf8f7 }
+    .wrap{ max-width:1180px }
+    .cardish{
+      background:#fff;
+      border:1px solid #ece7e3;
+      border-radius:20px;
+      box-shadow: 0 8px 20px rgba(16,24,40,.06), 0 2px 8px rgba(16,24,40,.04);
+    }
+    .rounded-visual{ border-radius:18px; box-shadow: 0 6px 16px rgba(16,24,40,.08) }
+    .muted{ color:var(--muted) }
+    .icon-16{ width:16px; height:16px }
+
+    /* Sticky aside for large screens */
+    @media (min-width:1024px){
+      aside.sticky-aside{ position:sticky; top:84px }
+    }
+
+    /* ===== Topbar (match file #2) ===== */
+    .topnav{ display:grid; grid-template-columns:auto 1fr; align-items:center; }
+    .topnav nav{ justify-self:end; }
+    .logo-strip{ display:flex; gap:12px; align-items:center; }
+    .logo-strip img{ height:28px; width:auto; object-fit:contain; display:block }
+
+    /* Top toolbar */
+    #caseToolbar{ height:44px; box-shadow: 0 4px 12px rgba(0,0,0,.06) }
+    #caseToolbar .btn{ min-height:40px; height:40px }
+    #btnCopy.text-success{ color:#16a34a; transition:color .25s ease }
+
+    /* Status chips */
+    .s-chip{ padding:6px 10px; border-radius:9999px; line-height:1; font-weight:700; font-size:12px }
+    .s-wait { background:rgba(239, 68, 68, .12);  color:#ef4444;  border:1px solid rgba(239,68,68,.25) }
+    .s-prog { background:rgba(245, 158, 11, .12); color:#b45309;  border:1px solid rgba(245,158,11,.25) }
+    .s-done { background:rgba(16, 185, 129, .12); color:#059669;  border:1px solid rgba(16,185,129,.25) }
+
+    /* gallery */
+    .media-wrap{ background:#f5efec; border:1px solid #eee; border-radius:18px; padding:12px; box-shadow: 0 6px 14px rgba(16,24,40,.08) }
+    .media-box{ position:relative; aspect-ratio: 4/3; border:1px solid #e9e6e3; border-radius:18px; overflow:hidden; background:#fbf9f7 }
+    .badge-overlay{ position:absolute; top:10px; left:10px }
+    .status--before{ background:#ef4444!important }
+    .status--after{ background:#16a34a!important }
+
+    /* Bottom meta chips */
+    .chip{ padding:6px 12px; font-size:12px; border-radius:9999px; border:1.5px solid #e6e2df; background:#fff; white-space:nowrap; box-shadow: 0 2px 6px rgba(16,24,40,.06) }
+
+    /* Progress rail for timeline */
+    .rail{ position:relative }
+    .rail:before{ content:""; position:absolute; inset:0 50%; width:2px; background:linear-gradient(#eee,#e7e7e7); transform:translateX(-50%) }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Global nav (matched to file #2) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-base-200">
+    <div class="wrap mx-auto h-[64px] px-4 topnav">
+      <div class="logo-strip">
+        <img src="assets/traffy1.png" alt="logo1"/>
+        <img src="assets/traffy2.png" alt="logo2"/>
+        <img src="assets/bkk.png" alt="logo3"/>
+        <img src="assets/nstda.png" alt="logo4"/>
+      </div>
+      <nav class="flex items-center gap-6 text-[14px] font-medium">
+        <a class="link link-hover">สถิติ</a>
+        <a class="link link-hover">แสดงความเห็น</a>
+        <a class="link link-hover">แจ้งปัญหา</a>
+        <a class="link link-hover">แจ้งปัญหาของระบบ</a>
+        <a class="link link-hover">ศูนย์ข้อมูล</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Back Button -->
+  <div class="w-full flex justify-start px-6 mt-4">
+    <button onclick="history.back()"
+      class="btn btn-circle border border-gray-200 shadow-md hover:shadow-lg transition-all duration-200">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="wrap mx-auto p-4 md:p-5">
+    <!-- ===== KPI strip ===== -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-4">
+      <div class="cardish px-4 py-3">
+        <div class="text-sm muted">เวลาที่แจ้ง</div>
+        <div class="font-extrabold text-xl">9 พ.ย. 68 • 13:37</div>
+      </div>
+      <div class="cardish px-4 py-3">
+        <div class="text-sm muted">สถานะ</div>
+        <div class="flex items-center gap-2 font-extrabold text-xl">
+          <span class="s-chip s-wait">รอรับเรื่อง</span>
+        </div>
+      </div>
+      <div class="cardish px-4 py-3">
+        <div class="text-sm muted">คะแนนโหวต</div>
+        <div class="font-extrabold text-xl"><span id="kpiVote">12</span> 👍</div>
+      </div>
+      <div class="cardish px-4 py-3">
+        <div class="text-sm muted">รหัสเคส</div>
+        <div class="font-extrabold text-xl">#2025-T9JL9R</div>
+      </div>
+    </section>
+
+    <section class="cardish p-4 md:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-6 items-start">
+
+        <!-- ===== Left column ===== -->
+        <div class="flex flex-col gap-4">
+
+          <!-- Toolbar -->
+          <div id="caseToolbar" class="flex items-center justify-between rounded-full border border-base-300 bg-white px-2">
+            <div class="flex items-center gap-3">
+              <button id="btnUpvote" type="button" class="btn btn-ghost btn-sm rounded-full px-3" aria-pressed="false">
+                <span class="text-[18px] leading-none mr-1">↑</span>
+                <span id="upvoteCount">12</span>
+              </button>
+              <span class="w-px h-5 bg-base-300"></span>
+              <button id="btnCopy" type="button" class="btn btn-ghost btn-sm rounded-full px-3">
+                <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="9" y="9" width="12" height="12" rx="2"/>
+                  <rect x="3" y="3" width="12" height="12" rx="2"/>
+                </svg>
+                <span>คัดลอกลิงก์</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="badge badge-ghost gap-2 py-3">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                </svg>
+                10
+              </div>
+              <div class="join rounded-full overflow-hidden bg-base-200">
+                <button id="btnPrev" class="join-item btn btn-sm">ก่อนหน้า</button>
+                <button id="btnNext" class="join-item btn btn-sm">ถัดไป</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div class="px-1">
+            <div class="flex items-center gap-3 flex-wrap">
+              <h1 class="text-[24px] font-black tracking-tight">บ้านร้าว</h1>
+              <span class="s-chip s-wait">แจ้ง 1 ชั่วโมงที่แล้ว</span>
+            </div>
+            <div class="text-[13px] text-slate-500 mt-1">บริเวณสุขุมวิท 64</div>
+          </div>
+
+          <!-- Content -->
+          <div class="rounded-visual p-4 md:p-5 border border-base-200 bg-white">
+            <div class="grid grid-cols-[96px_1fr] gap-x-4 gap-y-1">
+              <div class="pt-1 text-slate-700 font-medium">แจ้ง</div>
+              <div class="text-slate-800 leading-7">
+                ตรงหน้าสุขุมวิท 64 เพิ่งเห็นว่าเป็นจุดทิ้งขยะ โดยที่ไม่มีถังขยะ เมื่อก่อนเคยมีตะแกงทิ้งขยะแต่หายไป ตอนนี้คนก็ยังทิ้งอยู่จุดเดิมทำให้สกปรกมาก
+              </div>
+
+              <div class="text-slate-700 font-medium mt-3">แก้ไขโดย</div>
+              <div class="mt-3">
+                <span class="font-semibold">เขตพระโขนง</span>, กรุงเทพมหานคร
+              </div>
+            </div>
+          </div>
+
+          <!-- Category chips -->
+          <div class="flex flex-wrap gap-2">
+            <span class="chip">ความสะอาด</span>
+            <span class="chip">อาคารสถานที่ชำรุด</span>
+            <span class="chip">อุปกรณ์ชำรุด</span>
+            <span class="chip">การจัดการขยะ</span>
+            <span class="chip">พื้นที่สาธารณะ</span>
+          </div>
+        </div>
+
+        <!-- ===== Right column (sticky) ===== -->
+        <aside class="sticky-aside flex flex-col gap-4">
+          <!-- Before / After gallery -->
+          <div class="grid grid-cols-2 gap-4">
+            <button type="button" class="media-wrap group cursor-zoom-in" data-group="before" data-full="assets/case.jpg" data-title="ก่อนแก้ไข – รูป 1">
+              <div class="media-box">
+                <span class="badge badge-primary badge-overlay status--before text-white">ก่อนแก้ไข</span>
+                <img src="assets/case.jpg" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              </div>
+            </button>
+            <button type="button" class="media-wrap group cursor-zoom-in" data-group="after" data-full="assets/fix.png" data-title="หลังแก้ไข – รูป 1">
+              <div class="media-box">
+                <span class="badge badge-success badge-overlay status--after text-white">หลังแก้ไข</span>
+                <img src="assets/fix.png" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              </div>
+            </button>
+          </div>
+
+          <!-- Map card -->
+          <div class="cardish p-3">
+            <div class="rounded-visual border border-base-300 bg-base-100 h-60 overflow-hidden">
+              <img src="assets/case-map.png" class="w-full h-full object-cover rounded-[18px]" />
+            </div>
+            <div class="mt-2 text-xs muted flex items-center gap-1">
+              <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s8-4.5 8-11A8 8 0 0 0 4 10c0 6.5 8 11 8 11Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              51/852 ถ. รัชดาภิเษก เขตบางกอกน้อย กรุงเทพฯ …
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Timeline ===== -->
+    <section class="cardish mt-4 p-4 md:p-6 rail">
+      <div class="timeline timeline-vertical w-full">
+        <li>
+          <div class="timeline-middle">
+            <span class="grid place-items-center w-8 h-8 rounded-full bg-[var(--danger)] text-white text-[12px] font-bold">1</span>
+          </div>
+          <div class="timeline-start md:text-end mb-6 w-[160px]">
+            <div class="font-bold text-red-500 text-[18px] leading-tight">แจ้ง:</div>
+            <div class="text-slate-500 text-[13px] leading-tight mt-1">9 พ.ย. 68</div>
+            <div class="text-slate-500 text-[13px] leading-tight">09:17 น.</div>
+          </div>
+          <div class="timeline-end mb-6">
+            <span class="font-semibold text-slate-800 text-[16px]">จุดแจ้งเหตุ</span>
+            <p class="mt-2 text-slate-700 text-[14px] leading-6">
+              ตรงหน้าสุขุมวิท 64 เพิ่งเห็นว่าเป็นจุดทิ้งขยะ โดยที่ไม่มีถังขยะ …
+            </p>
+          </div>
+          <hr/>
+        </li>
+
+        <li>
+          <hr/>
+          <div class="timeline-middle">
+            <span class="grid place-items-center w-8 h-8 rounded-full bg-[var(--warn)] text-black text-[12px] font-bold">2</span>
+          </div>
+          <div class="timeline-start md:text-end mb-6 w-[160px]">
+            <div class="font-bold text-amber-500 text-[18px] leading-tight">ดำเนินการ:</div>
+            <div class="text-slate-500 text-[13px] leading-tight mt-1">9 พ.ย. 68</div>
+            <div class="text-slate-500 text-[13px] leading-tight">10:17 น.</div>
+          </div>
+          <div class="timeline-end mb-6">
+            <span class="font-semibold text-slate-800 text-[16px]">ใช้เวลา 1 ชม.</span>
+            <p class="mt-2 text-slate-700 text-[14px] leading-6">เขตพระโขนง, กรุงเทพมหานคร</p>
+          </div>
+          <hr/>
+        </li>
+      </div>
+    </section>
+
+    <!-- ===== AI analysis ===== -->
+    <section class="cardish mt-6 border border-[#dfe9e5] rounded-xl overflow-hidden">
+      <div class="flex items-center gap-2 px-4 py-3 bg-[#d9f5ef] border-b border-[#cfe7e1]">
+        <span class="text-[#2bb5aa] text-xl">✨</span>
+        <h2 class="font-bold text-slate-800 text-[18px]">AI วิเคราะห์ภาพ</h2>
+      </div>
+      <div class="p-5 text-slate-700 leading-7 text-[15px]">
+        <p class="mb-4">ภาพแสดงให้เห็นถุงขยะสีดำหลายใบวางสะสมอยู่บนทางเท้า …</p>
+        <h3 class="font-bold text-slate-800 mb-1">ปัญหาที่พบในภาพ</h3>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><b>ความสะอาดและสุขอนามัย:</b> อาจเป็นแหล่งสะสมของเชื้อโรค</li>
+          <li><b>กลิ่นไม่พึงประสงค์:</b> กระทบผู้อยู่อาศัย</li>
+          <li><b>กีดขวางทางเท้า:</b> เพิ่มความเสี่ยงอุบัติเหตุ</li>
+          <li><b>ภาพลักษณ์เมือง:</b> ส่งผลต่อความสวยงามของพื้นที่</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox dialog (kept, simple) -->
+  <dialog id="imgDetail" class="backdrop:bg-black/60 rounded-xl p-0 w-[94vw] max-w-6xl">
+    <form method="dialog" class="hidden"></form>
+    <div class="grid md:grid-cols-[1.35fr_1fr] gap-0">
+      <div class="relative bg-black">
+        <img id="lbImg" src="" alt="" class="w-full h-full object-contain max-h-[78vh] bg-black"/>
+        <button class="absolute top-3 right-3 btn btn-sm rounded-full bg-white/90 hover:bg-white" aria-label="Close" onclick="document.getElementById('imgDetail').close()">✕</button>
+        <button id="lbPrev" class="absolute left-2 top-1/2 -translate-y-1/2 btn btn-circle bg-white/90 hover:bg-white" aria-label="Previous">‹</button>
+        <button id="lbNext" class="absolute right-2 top-1/2 -translate-y-1/2 btn btn-circle bg-white/90 hover:bg-white" aria-label="Next">›</button>
+      </div>
+      <div class="p-5 md:p-6 bg-white overflow-auto max-h-[78vh]">
+        <div class="text-sm text-slate-500">สถานะ</div>
+        <h2 id="lbTitle" class="text-xl font-bold mb-2">—</h2>
+        <div id="lbDetail" class="prose prose-sm max-w-none"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* Upvote toggle */
+    (function(){
+      const btn = document.getElementById('btnUpvote');
+      const countEl = document.getElementById('upvoteCount');
+      let voted = false, base = parseInt(countEl.textContent || '0', 10);
+      btn?.addEventListener('click', () => {
+        voted = !voted;
+        btn.setAttribute('aria-pressed', String(voted));
+        btn.classList.toggle('btn-active', voted);
+        countEl.textContent = String(base + (voted ? 1 : 0));
+        document.getElementById('kpiVote').textContent = countEl.textContent;
+      });
+    })();
+
+    /* Copy link */
+    (function(){
+      const btn = document.getElementById('btnCopy');
+      if(!btn) return;
+      const label = btn.querySelector('span');
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        try{
+          await navigator.clipboard.writeText(location.href);
+          label.textContent = 'คัดลอกแล้ว';
+          btn.classList.add('text-success');
+          if(timer) clearTimeout(timer);
+          timer = setTimeout(()=>{ label.textContent = 'คัดลอกลิงก์'; btn.classList.remove('text-success'); }, 1200);
+        }catch(e){
+          label.textContent = 'คัดลอกไม่สำเร็จ';
+          if(timer) clearTimeout(timer);
+          timer = setTimeout(()=>{ label.textContent = 'คัดลอกลิงก์'; }, 1200);
+        }
+      });
+    })();
+
+    /* Lightbox (group-aware) */
+    (() => {
+      const thumbs = Array.from(document.querySelectorAll('.media-wrap[data-group]'));
+      const groups = thumbs.reduce((acc, el) => {
+        const g = el.dataset.group || 'default';
+        (acc[g] ??= []).push(el);
+        return acc;
+      }, {});
+      Object.values(groups).forEach(arr => arr.forEach((el, i) => el.dataset.index = i));
+
+      const dlg    = document.getElementById('imgDetail');
+      const imgEl  = document.getElementById('lbImg');
+      const ttlEl  = document.getElementById('lbTitle');
+      const detEl  = document.getElementById('lbDetail');
+      const prevBt = document.getElementById('lbPrev');
+      const nextBt = document.getElementById('lbNext');
+      let curGroup = null, curIndex = 0;
+
+      function openAt(groupName, index) {
+        const arr = groups[groupName] || [];
+        if (!arr.length) return;
+        curGroup = groupName;
+        curIndex = (index + arr.length) % arr.length;
+        const t = arr[curIndex];
+        const full = t.dataset.full || t.querySelector('img')?.src || '';
+        const title = t.dataset.title || '';
+        imgEl.src = full; imgEl.alt = title; ttlEl.textContent = title; detEl.innerHTML = '';
+        const multi = arr.length > 1;
+        prevBt.style.display = multi ? '' : 'none';
+        nextBt.style.display = multi ? '' : 'none';
+        if (!dlg.open) dlg.showModal();
+      }
+
+      thumbs.forEach(el => el.addEventListener('click', () => openAt(el.dataset.group, parseInt(el.dataset.index||'0',10))));
+      prevBt.addEventListener('click', e => { e.preventDefault(); const arr = groups[curGroup]||[]; if(arr.length>1) openAt(curGroup, curIndex-1) });
+      nextBt.addEventListener('click', e => { e.preventDefault(); const arr = groups[curGroup]||[]; if(arr.length>1) openAt(curGroup, curIndex+1) });
+      document.addEventListener('keydown', e => { if(!dlg.open) return; if(e.key==='Escape') dlg.close(); if(e.key==='ArrowLeft') prevBt.click(); if(e.key==='ArrowRight') nextBt.click(); });
+      dlg.addEventListener('click', e => { if(e.target===dlg) dlg.close(); });
+    })();
+  </script>
+</body>
+</html>
